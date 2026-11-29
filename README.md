@@ -44,8 +44,8 @@ Every place you might change is marked with an `EDIT` comment. Search for `EDIT`
 | Page title and link-preview text | `<head>` in `index.html` |
 | Headline (three lines) and intro | `.hero` |
 | Projects on the home page | `.projects`, one `<li>` per project |
-| Proof line above the buttons ("3 live demos · 793 tests · CI passing") | `.hero-proof`; 793 is the three projects' tests added up, the same number as in `#about` |
-| Test counts ("346 tests · CI passing") | `.p-proof` on the home page and the Proof section of each case study; keep them equal |
+| Proof line above the buttons ("3 live demos · 1,062 tests · CI passing") | `.hero-proof`; 1,062 is the three projects' tests added up, the same number as in `#about` |
+| Test counts ("518 tests · CI passing") | `.p-proof` on the home page and the Proof section of each case study; keep them equal |
 | One measured number per project ("Load test: 30 s stalls fixed, p95 510 ms") | `.p-stat` on the home page; it links to the case-study section that explains it, so keep the two equal |
 | Jump links under each case study's cover | `.case-toc` in `projects/<name>.html`; one link per section `id`. On a computer they stay under the header and the current section is marked (`script.js`); left out of the PDFs |
 | **Live-demo URLs** | `LIVE_DEMOS` at the top of `script.js`, the only place they are set (see below) |

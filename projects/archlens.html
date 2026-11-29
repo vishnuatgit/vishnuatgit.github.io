@@ -81,7 +81,7 @@
       <dl class="case-facts">
         <div><dt class="label">Year</dt><dd>2026</dd></div>
         <div><dt class="label">Built with</dt><dd>FastAPI · SQLAlchemy · Docker</dd></div>
-        <div><dt class="label">Proof</dt><dd><span class="p-proof"><a href="https://github.com/vishnuatgit/ArchLens/actions/workflows/ci.yml" target="_blank" rel="noopener">346 tests · CI passing</a></span></dd></div>
+        <div><dt class="label">Proof</dt><dd><span class="p-proof"><a href="https://github.com/vishnuatgit/ArchLens/actions/workflows/ci.yml" target="_blank" rel="noopener">518 tests · CI passing</a></span></dd></div>
         <div><dt class="label">Source</dt><dd><a href="https://github.com/vishnuatgit/ArchLens" target="_blank" rel="noopener">github.com/vishnuatgit/ArchLens</a></dd></div>
       </dl>
 
@@ -273,11 +273,11 @@
       </div>
       <div class="case-body">
         <dl class="stats reveal">
-          <div><dt>pytest tests, GitHub mocked, no network</dt><dd data-count>346</dd></div>
+          <div><dt>pytest tests, GitHub mocked, no network</dt><dd data-count>518</dd></div>
           <div><dt>CI on GitHub Actions: pytest on SQLite and PostgreSQL, Ruff, Black</dt><dd>Passing</dd></div>
           <div><dt>GitHub API calls per analysis, run concurrently</dt><dd data-count>6</dd></div>
         </dl>
-        <p class="proof-note reveal">Unit tests cover the scorer, the scoring page, the evidence (the real scorer over about 900 generated repositories), the fix plan, the progress events, the GitHub client and the rate limiter. Integration tests drive every page and API endpoint, including the progress stream, through FastAPI's <code>TestClient</code>. Dependency scanning is tested end to end with fake GitHub and OSV, and CI also runs the suite on PostgreSQL 16. An offline evaluation scores 13 recorded repositories, 8 mature libraries and 5 toy ones (the labels are my judgement): every mature library ranks above every toy repository, by at least 18 points, and CI fails if that changes. Every response carries security headers (a CSP with no inline script, frame-ancestors, nosniff), and CI audits the dependencies with pip-audit. <a href="https://github.com/vishnuatgit/ArchLens/actions/workflows/ci.yml" target="_blank" rel="noopener">CI runs <span aria-hidden="true">↗</span></a></p>
+        <p class="proof-note reveal">Unit tests cover the scorer, the scoring page, the evidence (the real scorer over about 900 generated repositories), the fix plan, the progress events, the GitHub client and the rate limiter. Integration tests drive every page and API endpoint, including the progress stream, through FastAPI's <code>TestClient</code>. Dependency scanning is tested end to end with fake GitHub and OSV, and CI also runs the suite on PostgreSQL 16. An offline evaluation scores 13 recorded repositories, 8 mature libraries and 5 toy ones (the labels are my judgement): every mature library ranks above every toy repository, by at least 18 points, and CI fails if that changes. Every response carries security headers (a CSP with no inline script, frame-ancestors, nosniff), and CI audits the dependencies with pip-audit. An application-security review found and fixed two bypasses: the rate limiter trusted a forgeable X-Forwarded-For header, and a Unicode look-alike (a Kelvin sign or a dotless i) could fake the host github.com. The supply chain is hardened: GitHub Actions are pinned to commit SHAs, CodeQL, OpenSSF Scorecard and dependency review run, and releases are signed with build provenance. I also ran ArchLens over the 500 most-starred Python repositories and published the method and findings (<a href="https://github.com/vishnuatgit/ArchLens/tree/main/docs/scan-2026-11" target="_blank" rel="noopener">scan write-up</a>): the median score was 68, and 45% of the repositories with pinned dependencies had a known-vulnerable dependency. <a href="https://github.com/vishnuatgit/ArchLens/actions/workflows/ci.yml" target="_blank" rel="noopener">CI runs <span aria-hidden="true">↗</span></a></p>
         <ul class="stack reveal" aria-label="Stack"><li>Python 3.11+</li><li>FastAPI</li><li>httpx</li><li>SQLAlchemy 2</li><li>Alembic</li><li>SQLite</li><li>PostgreSQL</li><li>OSV.dev API</li><li>Jinja2</li><li>Typer + Rich</li><li>pytest</li><li>Locust</li><li>Ruff</li><li>Black</li><li>Docker</li><li>GitHub Actions</li></ul>
       </div>
     </section>
@@ -291,7 +291,7 @@
           <li><p><strong>Plan.</strong> The problem, users and scope are written down in the README. Checking a repository by hand takes about ten minutes of clicking, so ArchLens runs the checklist in one request, for people judging a repository and for maintainers who want a fix list.</p></li>
           <li><p><strong>Design.</strong> Routers call one service layer that the web app, REST API, CLI and GitHub Action all reuse. Four tables, versioned with six Alembic migrations.</p></li>
           <li><p><strong>Build.</strong> Pinned dependencies, Ruff and Black, and short-lived branches merged through pull requests since October 2026.</p></li>
-          <li><p><strong>Test.</strong> 346 tests, run in CI on SQLite and PostgreSQL, with the scoring evaluation and a dependency audit. Migrations are applied up, down and up again, and the Docker image is smoke-tested.</p></li>
+          <li><p><strong>Test.</strong> 518 tests, run in CI on SQLite and PostgreSQL, with the scoring evaluation and a dependency audit. Migrations are applied up, down and up again, and the Docker image is smoke-tested.</p></li>
           <li><p><strong>Deploy.</strong> A multi-stage Docker image on Render. A merge to <code>main</code> deploys only after the GitHub checks pass, and Render watches <code>/health</code>.</p></li>
           <li><p><strong>Maintain.</strong> ArchLens scores itself every Monday in a scheduled workflow, and changes are recorded in a changelog.</p></li>
         </ol>
