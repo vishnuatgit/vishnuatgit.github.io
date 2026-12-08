@@ -124,7 +124,7 @@
       <div class="case-body prose reveal">
           <p class="lead">ArchLens checks a repository's <em>engineering health</em> in one request.</p>
           <p>By hand, you would open the README, look for a license, tests and CI, and scan recent commits and issues. ArchLens does those checks at once, shows what it found for each, and lists what is missing as fixes, most valuable first.</p>
-          <p>It reads repository metadata through the GitHub REST API and never clones the code, so an analysis takes six read-only API calls, plus one more for each dependency file it reads (seven at most). Every new analysis is stored in SQLite, so reports can be revisited, compared and shared.</p>
+          <p>It reads repository metadata through the GitHub REST API and never clones the code, so an analysis takes six read-only API calls, plus one more for each dependency file it reads (seven at most). Every new analysis is stored in a database (SQLite by default, PostgreSQL on the live demo), so reports can be revisited, compared and shared.</p>
       </div>
     </section>
     <section class="section" id="how">
@@ -136,7 +136,7 @@
         <figure class="diagram-wrap reveal">
           <!-- Pipeline diagram, drawn from the README's "How it works" (a wide and a tall version; colours from projects.css) -->
           <svg class="diagram diagram-wide" viewBox="0 0 1198 168" role="img" aria-labelledby="archlens-dw-t archlens-dw-d">
-          <title id="archlens-dw-t">ArchLens analysis pipeline</title><desc id="archlens-dw-d">A request from the web form, REST API or CLI is validated, reused if the same repository and profile were analysed in the last hour, and rate-limited per client. Then four steps run: fetch repository metadata with six concurrent GitHub calls through one shared async client, check seven dimensions, score and grade, and suggest fixes. The report is stored in SQLite. Progress streams to the browser as newline-delimited JSON, one event per GitHub call.</desc>
+          <title id="archlens-dw-t">ArchLens analysis pipeline</title><desc id="archlens-dw-d">A request from the web form, REST API or CLI is validated, reused if the same repository and profile were analysed in the last hour, and rate-limited per client. Then four steps run: fetch repository metadata with six concurrent GitHub calls through one shared async client, check seven dimensions, score and grade, and suggest fixes. The report is stored in SQLite or PostgreSQL. Progress streams to the browser as newline-delimited JSON, one event per GitHub call.</desc>
           <defs><marker id="archlens-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="dg-head" d="M0 0L10 5L0 10z"/></marker></defs>
           <rect class="dg-box dg-io" x="2" y="2" width="150" height="100" rx="12"/>
           <text class="dg-title" x="18" y="34">Request</text>
@@ -178,14 +178,14 @@
           <path class="dg-arrow" d="M1025 52.0h17" marker-end="url(#archlens-ah)"/>
           <rect class="dg-box dg-store" x="1046" y="2" width="150" height="100" rx="12"/>
           <path class="dg-store-line" d="M1058 10h126"/>
-          <text class="dg-title" x="1062" y="34">SQLite</text>
+          <text class="dg-title" x="1062" y="34">Database</text>
           <text class="dg-sub" x="1062" y="58">report, history,</text>
           <text class="dg-sub" x="1062" y="76">compare, badge</text>
           <path class="dg-side" d="M425.0 106V128M599.0 106V128M773.0 106V128M947.0 106V128M425.0 128H947.0"/>
           <text class="dg-side-t" x="686.0" y="154" text-anchor="middle">each step streams progress events to the browser as NDJSON, one per GitHub call</text>
           </svg>
           <svg class="diagram diagram-tall" viewBox="0 0 340 730" role="img" aria-labelledby="archlens-dt-t archlens-dt-d">
-          <title id="archlens-dt-t">ArchLens analysis pipeline</title><desc id="archlens-dt-d">A request from the web form, REST API or CLI is validated, reused if the same repository and profile were analysed in the last hour, and rate-limited per client. Then four steps run: fetch repository metadata with six concurrent GitHub calls through one shared async client, check seven dimensions, score and grade, and suggest fixes. The report is stored in SQLite. Progress streams to the browser as newline-delimited JSON, one event per GitHub call.</desc>
+          <title id="archlens-dt-t">ArchLens analysis pipeline</title><desc id="archlens-dt-d">A request from the web form, REST API or CLI is validated, reused if the same repository and profile were analysed in the last hour, and rate-limited per client. Then four steps run: fetch repository metadata with six concurrent GitHub calls through one shared async client, check seven dimensions, score and grade, and suggest fixes. The report is stored in SQLite or PostgreSQL. Progress streams to the browser as newline-delimited JSON, one event per GitHub call.</desc>
           <defs><marker id="archlens-ahv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="dg-head" d="M0 0L10 5L0 10z"/></marker></defs>
           <rect class="dg-box dg-io" x="2" y="2" width="296" height="78" rx="12"/>
           <text class="dg-title" x="18" y="34">Request</text>
@@ -221,7 +221,7 @@
           <path class="dg-arrow" d="M150.0 623v23" marker-end="url(#archlens-ahv)"/>
           <rect class="dg-box dg-store" x="2" y="650" width="296" height="78" rx="12"/>
           <path class="dg-store-line" d="M14 658h272"/>
-          <text class="dg-title" x="18" y="682">SQLite</text>
+          <text class="dg-title" x="18" y="682">Database</text>
           <text class="dg-sub" x="18" y="706">report, history, compare, badge</text>
           <path class="dg-side" d="M302 257.0H324M302 365.0H324M302 473.0H324M302 581.0H324M324 257.0V581.0"/>
           </svg>
@@ -297,7 +297,7 @@
           <li><p><strong>Design.</strong> Routers call one service layer that the web app, REST API, CLI and GitHub Action all reuse. Four tables, versioned with six Alembic migrations.</p></li>
           <li><p><strong>Build.</strong> Pinned dependencies, Ruff and Black, and short-lived branches merged through pull requests since October 2026.</p></li>
           <li><p><strong>Test.</strong> 525 tests, run in CI on SQLite and PostgreSQL, with the scoring evaluation and a dependency audit. Migrations are applied up, down and up again, and the Docker image is smoke-tested.</p></li>
-          <li><p><strong>Deploy.</strong> A multi-stage Docker image on Render. A merge to <code>main</code> deploys only after the GitHub checks pass, and Render watches <code>/health</code>.</p></li>
+          <li><p><strong>Deploy.</strong> A multi-stage Docker image on Render, with reports in a free hosted PostgreSQL database (Neon). A merge to <code>main</code> deploys only after the GitHub checks pass, and Render watches <code>/health</code>.</p></li>
           <li><p><strong>Maintain.</strong> ArchLens scores itself every Monday in a scheduled workflow, and changes are recorded in a changelog.</p></li>
         </ol>
         <p class="proof-note reveal">Done: an automated acceptance check ran the main user tasks on the live demo at phone and desktop sizes, and every issue an accessibility scan (axe-core) found was fixed, both on 2026-11-09. Not done yet: testing with real users and a staging environment. Latest change, taken through every stage: an end-to-end review found that the timeout message blamed the visitor's connection when the free server was only waking up. The fix was made on a branch, tested, merged through a pull request after CI passed, and deployed. <a href="https://github.com/vishnuatgit/ArchLens/blob/main/docs/sdlc.md" target="_blank" rel="noopener">Full SDLC write-up <span aria-hidden="true">↗</span></a></p>
@@ -346,7 +346,7 @@
           <li><strong>Simple rules.</strong> A file earns points just by existing, whatever its quality, and stars say little about code health. Treat a low score as a list of things to check.</li>
           <li><strong>Capped counts.</strong> Contributors and recent commits come from one page of GitHub results, so they stop at 100.</li>
           <li><strong>Single instance.</strong> The rate limiter lives in memory and resets on restart.</li>
-          <li><strong>Ephemeral demo storage.</strong> On the free host, reports other than the bundled examples disappear when the service restarts.</li>
+          <li><strong>Free hosting.</strong> The demo sleeps when idle and takes up to a minute to wake. Its reports are kept in a hosted PostgreSQL database, so they survive restarts.</li>
         </ul>
         <!-- Try it: the same Code and Live demo links as the top of the page, for readers who reached the end -->
         <div class="actions case-actions case-actions-end reveal">
