@@ -12,6 +12,7 @@ const LIVE_DEMOS = {
   archlens: 'https://archlens-xhxr.onrender.com',
   deepbell: 'https://deepbell.onrender.com',
   supplytrace: 'https://supplytrace-fkpq.onrender.com',
+  offerseal: 'https://offerseal.onrender.com',
 };
 
 const root = document.documentElement;
