@@ -15,6 +15,12 @@ const LIVE_DEMOS = {
   offerseal: 'https://offerseal.onrender.com',
 };
 
+// Where the wake-up ping goes when it isn't the demo's home page. OfferSeal lets other sites read
+// only /health (every other page is same-origin), so its ping goes there.
+const DEMO_PINGS = {
+  offerseal: 'https://offerseal.onrender.com/health',
+};
+
 const root = document.documentElement;
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
 window.portfolioReady = true;   // tells the safety net in <head> that this file ran
@@ -54,7 +60,7 @@ const pingDemo = name => {
   notes.forEach(note => { note.textContent = 'waking the demo up…'; });
   const stop = new AbortController();
   setTimeout(() => stop.abort(), 90000);
-  fetch(LIVE_DEMOS[name], { mode: 'no-cors', cache: 'no-store', signal: stop.signal })
+  fetch(DEMO_PINGS[name] || LIVE_DEMOS[name], { mode: 'no-cors', cache: 'no-store', signal: stop.signal })
     .then(() => notes.forEach(note => { note.textContent = 'live now'; note.classList.add('is-live'); }))
     .catch(() => notes.forEach(note => { note.textContent = 'may take a minute to wake (free hosting)'; }));
 };

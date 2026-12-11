@@ -14,7 +14,7 @@
   <meta property="og:image" content="https://vishnuatgit.github.io/images/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Chandana Vishnu Jayanth: backend systems, data pipelines and applied ML, with screenshots of ArchLens, DeepBell and SupplyTrace">
+  <meta property="og:image:alt" content="Chandana Vishnu Jayanth: backend systems, data pipelines and applied ML, with screenshots of ArchLens, DeepBell, SupplyTrace and OfferSeal">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Chandana Vishnu Jayanth — Backend & Applied ML">
   <meta name="twitter:description" content="Backend systems, data pipelines and applied ML. Projects, experience and contact.">
@@ -109,8 +109,8 @@
       <div class="hero-foot">
         <p class="hero-intro">Hi, I'm Vishnu Jayanth. I build backend services and ML tools in Python, and four of them are live for you to try.</p>
         <div class="hero-cta">
-          <!-- EDIT: the small proof line: keep 2,234 equal to the number in the About section (the four projects' tests added up) -->
-          <p class="hero-proof">4 live demos · 2,234 tests · CI passing</p>
+          <!-- EDIT: the small proof line: keep 2,226 equal to the number in the About section (the four projects' tests added up) -->
+          <p class="hero-proof">4 live demos · 2,226 tests · CI passing</p>
           <div class="actions">
             <a class="btn btn-solid" href="#work" data-magnetic>See my work <span class="arr arr-se" aria-hidden="true">↘</span></a>
             <a class="btn btn-ghost" href="resume.pdf" target="_blank" rel="noopener">Résumé <span class="arr arr-ne" aria-hidden="true">↗</span></a>
@@ -125,7 +125,7 @@
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
         <div class="marquee-group">
-          <span>Repo health scoring</span><span>Incident response</span><span>Invoice validation</span><span>Anomaly detection</span><span>Revenue forecasting</span><span>Customer segmentation</span><span>Data pipelines</span><span>REST APIs</span>
+          <span>Repo health scoring</span><span>Incident response</span><span>Invoice validation</span><span>Offer verification</span><span>Anomaly detection</span><span>Revenue forecasting</span><span>Customer segmentation</span><span>Data pipelines</span><span>REST APIs</span>
         </div>
       </div>
     </div>
@@ -231,14 +231,14 @@
             <a class="p-link" href="projects/offerseal.html">
               <span class="p-index">04</span>
               <span class="p-title">OfferSeal</span>
-              <span class="p-desc"><strong>Proof that a job or internship offer is real, not another guess.</strong> Companies seal offer letters with a QR code (Ed25519 signatures, keys in a <code>hiring.json</code> on their own website) and students verify them; offers with no proof get 21 warning-sign checks that quote their evidence. Built for Indian students and freshers.</span>
+              <span class="p-desc"><strong>Proof that a job offer is real, for both sides of hiring.</strong> Companies seal offer letters with a signed QR code, one at a time or in bulk from a CSV, and screen CVs blind; students and freshers verify letters, and unsigned offers get 21 warning-sign checks that quote their evidence.</span>
               <span class="p-tags">FastAPI · Ed25519 · Tesseract OCR</span>
               <span class="p-year">2026</span>
               <span class="p-arrow" aria-hidden="true">↗</span>
               <span class="sr-only">(case study)</span>
             </a>
             <p class="p-more">
-              <span class="p-proof"><a href="https://github.com/vishnuatgit/OfferSeal/actions/workflows/ci.yml" target="_blank" rel="noopener">1,165 tests · CI passing</a> · open source</span>
+              <span class="p-proof"><a href="https://github.com/vishnuatgit/OfferSeal/actions/workflows/ci.yml" target="_blank" rel="noopener">1,157 tests · CI passing</a> · open source</span>
               <span class="p-stat"><a href="projects/offerseal.html#proof">Synthetic test set: 32/32 scams flagged, 0/28 false alarms</a></span>
               <a class="p-ext" href="https://github.com/vishnuatgit/OfferSeal" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span><span class="sr-only">: OfferSeal on GitHub</span></a>
               <a class="p-ext" data-demo="offerseal" hidden>Live demo <span aria-hidden="true">↗</span><span class="sr-only">: OfferSeal</span></a>
@@ -283,7 +283,7 @@
             <h3>Open-source projects</h3>
             <p>github.com/vishnuatgit</p>
           </div>
-          <p class="t-desc">Four projects: a GitHub repository scorer, an incident-response lab, an invoice validator and a job-offer verifier. All four are live, with tests and CI.</p>
+          <p class="t-desc">Four projects: a GitHub repository scorer, an incident-response lab, an invoice validator and a job-offer verifier for students and companies. All four are live, with tests and CI.</p>
         </li>
         <li class="reveal">
           <span class="t-when">2024 – 2028</span>
@@ -318,8 +318,8 @@
       <!-- EDIT: keep these numbers true. data-count makes a number count up when it scrolls into view. -->
       <dl class="stats reveal">
         <div><dt>Customers in the data I modelled as an AI &amp; ML intern</dt><dd data-count>36,893</dd></div>
-        <div><dt>Automated tests across 4 projects</dt><dd data-count>2234</dd></div>
-        <div><dt>Live demos you can open and try</dt><dd>3</dd></div>
+        <div><dt>Automated tests across 4 projects</dt><dd data-count>2226</dd></div>
+        <div><dt>Live demos you can open and try</dt><dd>4</dd></div>
       </dl>
 
       <!-- EDIT: skills -->
@@ -330,11 +330,11 @@
         </div>
         <div>
           <h3 class="label">Backend</h3>
-          <ul><li>FastAPI, Flask</li><li>SQLAlchemy, Alembic</li><li>httpx, asyncio</li><li>REST APIs</li></ul>
+          <ul><li>FastAPI, Flask</li><li>SQLAlchemy, Alembic</li><li>httpx, asyncio</li><li>REST APIs</li><li>Ed25519 signing (JWS)</li></ul>
         </div>
         <div>
           <h3 class="label">ML &amp; data</h3>
-          <ul><li>scikit-learn</li><li>Pandas, NumPy</li><li>LangChain</li><li>Feature engineering</li></ul>
+          <ul><li>scikit-learn</li><li>Pandas, NumPy</li><li>LangChain</li><li>Feature engineering</li><li>OCR (Tesseract)</li></ul>
         </div>
         <div>
           <h3 class="label">Infra &amp; testing</h3>
