@@ -10,7 +10,7 @@ import { extname, join } from 'node:path';
 import { chromium } from 'playwright';
 
 const ROOT = process.cwd();
-const STUDIES = ['archlens', 'deepbell', 'supplytrace'];
+const STUDIES = ['archlens', 'deepbell', 'supplytrace', 'offerseal'];
 const TYPES = {
   '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml',
   '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.ico': 'image/x-icon',

@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>OfferSeal case study — Chandana Vishnu Jayanth</title>
+  <meta name="description" content="Companies seal offer letters with a QR code and students verify them; offers with no proof get 21 warning-sign checks that quote their evidence. A FastAPI web app, REST API, CLI and Python library, built for Indian students and freshers.">
+  <link rel="canonical" href="https://vishnuatgit.github.io/projects/offerseal.html">
+  <meta property="og:title" content="OfferSeal case study — Chandana Vishnu Jayanth">
+  <meta property="og:description" content="Companies seal offer letters with a QR code and students verify them; offers with no proof get 21 warning-sign checks that quote their evidence. A FastAPI web app, REST API, CLI and Python library, built for Indian students and freshers.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://vishnuatgit.github.io/projects/offerseal.html">
+  <meta property="og:image" content="https://vishnuatgit.github.io/images/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Chandana Vishnu Jayanth: backend systems, data pipelines and applied ML, with screenshots of ArchLens, DeepBell and SupplyTrace">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OfferSeal case study — Chandana Vishnu Jayanth">
+  <meta name="twitter:description" content="Companies seal offer letters with a QR code and students verify them; offers with no proof get 21 warning-sign checks that quote their evidence. A FastAPI web app, REST API, CLI and Python library, built for Indian students and freshers.">
+  <meta name="twitter:image" content="https://vishnuatgit.github.io/images/og.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"OfferSeal","description":"Companies seal offer letters with a QR code and students verify them; offers with no proof get 21 warning-sign checks that quote their evidence. A FastAPI web app, REST API, CLI and Python library, built for Indian students and freshers.","url":"https://vishnuatgit.github.io/projects/offerseal.html","codeRepository":"https://github.com/vishnuatgit/OfferSeal","programmingLanguage":"Python","author":{"@type":"Person","name":"Chandana Vishnu Jayanth","url":"https://vishnuatgit.github.io/"}}</script>
+  <meta name="theme-color" content="#f4f3ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e0e0d" media="(prefers-color-scheme: dark)">
+
+  <link rel="icon" href="../favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='16'%20fill='%23111110'/%3E%3Ctext%20x='50%25'%20y='55%25'%20dominant-baseline='middle'%20text-anchor='middle'%20font-family='Arial,sans-serif'%20font-weight='700'%20font-size='28'%20fill='%23f4f3ef'%3EVJ%3C/text%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+
+  <!-- The web fonts load without holding up the first paint: the metric-matched fallbacks in style.css
+       show the text straight away and the fonts swap in when they arrive. -->
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../projects.css">
+
+  <script>
+    // Runs before the page paints, so there is no flash of the wrong theme.
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      var savedTheme = null;
+      try { savedTheme = localStorage.getItem('theme'); } catch (e) {}
+      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      root.dataset.theme = savedTheme || (prefersDark ? 'dark' : 'light');
+      // Safety net: if script.js did not run, show everything without animation.
+      document.addEventListener('DOMContentLoaded', function () {
+        if (!window.portfolioReady) root.classList.remove('js');
+      });
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#problem">Skip to the case study</a>
+
+  <header class="nav">
+    <a class="logo" href="../">VJ<span>.</span><span class="sr-only"> home</span></a>
+
+    <nav class="nav-pill" aria-label="Main">
+      <span class="nav-glider" aria-hidden="true"></span>
+      <a href="../#work">Work</a>
+      <a href="../#experience">Experience</a>
+      <a href="../#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="theme-toggle" type="button" aria-label="Switch between light and dark theme">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
+      </button>
+      <a class="btn btn-solid nav-cta" href="mailto:jayanthvishnu9@gmail.com" data-magnetic data-copy-email>Get in touch</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ===================== CASE STUDY: OFFERSEAL =====================
+         Facts come from the project's README. EDIT: the test count must match the home page's proof line.
+         The Live demo link reads its URL from LIVE_DEMOS at the top of script.js. -->
+    <section class="case-hero" style="--p-accent:#0e9f6e">
+      <p class="crumbs label"><a href="../#work"><span aria-hidden="true">←</span> All work</a><span>Case study 04 / 04</span></p>
+      <p class="print-only print-meta">Case study by Chandana Vishnu Jayanth · vishnuatgit.github.io · jayanthvishnu9@gmail.com<br>Live demo: offerseal.onrender.com · Code: github.com/vishnuatgit/OfferSeal</p>
+      <h1 class="case-title">OfferSeal</h1>
+      <p class="case-summary"><strong>Proof that a job or internship offer is real, not another guess.</strong> Companies publish their signing keys in one small file and seal each offer letter with a QR code; students scan it to see who signed the letter and whether it was changed. Offers with no proof get 21 warning-sign checks, each quoting the words that triggered it.</p>
+
+      <dl class="case-facts">
+        <div><dt class="label">Year</dt><dd>2026</dd></div>
+        <div><dt class="label">Built with</dt><dd>FastAPI · Ed25519 (JWS) · Tesseract OCR</dd></div>
+        <div><dt class="label">Proof</dt><dd><span class="p-proof"><a href="https://github.com/vishnuatgit/OfferSeal/actions/workflows/ci.yml" target="_blank" rel="noopener">1,165 tests · CI passing</a></span></dd></div>
+        <div><dt class="label">Source</dt><dd><a href="https://github.com/vishnuatgit/OfferSeal" target="_blank" rel="noopener">github.com/vishnuatgit/OfferSeal</a></dd></div>
+        <div><dt class="label">Install</dt><dd>From <a href="https://github.com/vishnuatgit/OfferSeal#install-the-command-line-tool" target="_blank" rel="noopener">GitHub</a> today · PyPI release next</dd></div>
+      </dl>
+
+      <div class="actions case-actions">
+        <a class="btn btn-solid" href="https://github.com/vishnuatgit/OfferSeal" target="_blank" rel="noopener" data-magnetic>Code <span class="sr-only">on GitHub</span><span class="arr arr-ne" aria-hidden="true">↗</span></a>
+        <a class="btn btn-ghost" data-demo="offerseal" hidden>Live demo <span class="arr arr-ne" aria-hidden="true">↗</span></a>
+        <span class="demo-note" data-demo-note="offerseal" hidden>may take a minute to wake (free hosting)</span>
+        <a class="btn btn-ghost" href="../pdf/offerseal-case-study.pdf" download="OfferSeal case study - Chandana Vishnu Jayanth.pdf">Download PDF <span class="arr arr-s" aria-hidden="true">↓</span></a>
+      </div>
+
+      <figure class="case-cover">
+        <picture><source type="image/webp" srcset="../images/projects/offerseal-600.webp 600w, ../images/projects/offerseal-750.webp 750w, ../images/projects/offerseal-900.webp 900w, ../images/projects/offerseal.webp 1200w" sizes="(min-width: 1400px) calc(100vw - 112px), (min-width: 400px) 92vw, calc(100vw - 32px)"><img src="../images/projects/offerseal.jpg" srcset="../images/projects/offerseal-600.jpg 600w, ../images/projects/offerseal-900.jpg 900w, ../images/projects/offerseal.jpg 1200w" sizes="(min-width: 1400px) calc(100vw - 112px), (min-width: 400px) 92vw, calc(100vw - 32px)" width="1200" height="750" fetchpriority="high" decoding="async" alt="An OfferSeal report for a synthetic scam offer: not signed, serious warning signs, the company named in the offer, the registration fee quoted from the message and what to do next"></picture>
+      </figure>
+    </section>
+
+    <!-- Jump links to the sections below. On a computer they stay under the header while you scroll, and
+         script.js marks the section being read. Left out of the printed page and the PDF.
+         EDIT: one link per section id. -->
+    <nav class="case-toc label" aria-label="On this page">
+      <span>On this page</span>
+      <a href="#problem">Problem</a>
+      <a href="#how">How it works</a>
+      <a href="#decisions">Key decisions</a>
+      <a href="#proof">Proof</a>
+      <a href="#sdlc">How it was built</a>
+      <a href="#screens">Screenshots</a>
+      <a href="#limits">Limitations</a>
+    </nav>
+
+    <section class="section" id="problem">
+      <div class="section-head reveal">
+        <h2><span class="label">(01)</span><span class="h-mask"><span>The problem</span></span></h2>
+        <span class="label">Why it exists</span>
+      </div>
+      <div class="case-body prose reveal">
+          <p class="lead">An offer letter is easy to fake, and a student can't tell <em>who</em> sent it.</p>
+          <p>Letterheads, logos and recruiter names are easy to copy. Big employers prove their offers with signatures or portals, but the small companies and startups that hire most freshers in India have no free way to do the same, and the free checkers that exist only guess from the wording.</p>
+          <p>OfferSeal gives any company a free way to prove its offers, and gives students evidence when there is no proof: every warning quotes the words behind it, and it never calls a company a fraud.</p>
+      </div>
+    </section>
+    <section class="section" id="how">
+      <div class="section-head reveal">
+        <h2><span class="label">(02)</span><span class="h-mask"><span>How it works</span></span></h2>
+        <span class="label">From the README</span>
+      </div>
+      <div class="case-body">
+        <figure class="diagram-wrap reveal">
+          <!-- Pipeline diagram, drawn from the README's "How it works" (a wide and a tall version; colours from projects.css) -->
+          <svg class="diagram diagram-wide" viewBox="0 0 1198 168" role="img" aria-labelledby="offerseal-dw-t offerseal-dw-d">
+          <title id="offerseal-dw-t">OfferSeal: how an offer is sealed and checked</title><desc id="offerseal-dw-d">A company publishes its signing keys and official hiring channels in hiring.json on its own website and seals each offer letter with an Ed25519 signature carried in a QR code; a student scans it or uploads the offer. OfferSeal reads the QR code, PDF, photo, Word file or email, verifies the signature against the company's file, runs 21 warning-sign checks that quote their evidence, and shows a report with what to do next. The offer is read in memory and never stored; only counts are kept.</desc>
+          <defs><marker id="offerseal-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="dg-head" d="M0 0L10 5L0 10z"/></marker></defs>
+          <rect class="dg-box dg-io" x="2" y="2" width="150" height="100" rx="12"/>
+          <text class="dg-title" x="18" y="34">Company</text>
+          <text class="dg-sub" x="18" y="58">keys and channels</text>
+          <text class="dg-sub" x="18" y="76">in hiring.json</text>
+          <path class="dg-arrow" d="M155 52.0h17" marker-end="url(#offerseal-ah)"/>
+          <rect class="dg-box dg-step" x="176" y="2" width="150" height="100" rx="12"/>
+          <circle class="dg-num" cx="304" cy="26" r="11"/>
+          <text class="dg-num-t" x="304" y="30.5" text-anchor="middle">1</text>
+          <text class="dg-title" x="192" y="34">Seal</text>
+          <text class="dg-sub" x="192" y="58">Ed25519 JWS,</text>
+          <text class="dg-sub" x="192" y="76">a QR on the letter</text>
+          <path class="dg-arrow" d="M329 52.0h17" marker-end="url(#offerseal-ah)"/>
+          <rect class="dg-box dg-step" x="350" y="2" width="150" height="100" rx="12"/>
+          <circle class="dg-num" cx="478" cy="26" r="11"/>
+          <text class="dg-num-t" x="478" y="30.5" text-anchor="middle">2</text>
+          <text class="dg-title" x="366" y="34">Read</text>
+          <text class="dg-sub" x="366" y="58">QR, PDF, photo,</text>
+          <text class="dg-sub" x="366" y="76">Word or email</text>
+          <path class="dg-arrow" d="M503 52.0h17" marker-end="url(#offerseal-ah)"/>
+          <rect class="dg-box dg-step" x="524" y="2" width="150" height="100" rx="12"/>
+          <circle class="dg-num" cx="652" cy="26" r="11"/>
+          <text class="dg-num-t" x="652" y="30.5" text-anchor="middle">3</text>
+          <text class="dg-title" x="540" y="34">Verify</text>
+          <text class="dg-sub" x="540" y="58">signature, key,</text>
+          <text class="dg-sub" x="540" y="76">letter unchanged</text>
+          <path class="dg-arrow" d="M677 52.0h17" marker-end="url(#offerseal-ah)"/>
+          <rect class="dg-box dg-step" x="698" y="2" width="150" height="100" rx="12"/>
+          <circle class="dg-num" cx="826" cy="26" r="11"/>
+          <text class="dg-num-t" x="826" y="30.5" text-anchor="middle">4</text>
+          <text class="dg-title" x="714" y="34">Check</text>
+          <text class="dg-sub" x="714" y="58">21 warning signs,</text>
+          <text class="dg-sub" x="714" y="76">words quoted</text>
+          <path class="dg-arrow" d="M851 52.0h17" marker-end="url(#offerseal-ah)"/>
+          <rect class="dg-box" x="872" y="2" width="150" height="100" rx="12"/>
+          <text class="dg-title" x="888" y="34">Report</text>
+          <text class="dg-sub" x="888" y="58">proof, warnings,</text>
+          <text class="dg-sub" x="888" y="76">what to do next</text>
+          <path class="dg-arrow" d="M1025 52.0h17" marker-end="url(#offerseal-ah)"/>
+          <rect class="dg-box dg-store" x="1046" y="2" width="150" height="100" rx="12"/>
+          <path class="dg-store-line" d="M1058 10h126"/>
+          <text class="dg-title" x="1062" y="34">Counts</text>
+          <text class="dg-sub" x="1062" y="58">only counts kept,</text>
+          <text class="dg-sub" x="1062" y="76">never the offer</text>
+          <path class="dg-side" d="M425.0 106V128M599.0 106V128M773.0 106V128M947.0 106V128M425.0 128H947.0"/>
+          <text class="dg-side-t" x="686.0" y="154" text-anchor="middle">the offer is read in memory: never stored, never logged</text>
+          </svg>
+          <svg class="diagram diagram-tall" viewBox="0 0 340 730" role="img" aria-labelledby="offerseal-dt-t offerseal-dt-d">
+          <title id="offerseal-dt-t">OfferSeal: how an offer is sealed and checked</title><desc id="offerseal-dt-d">A company publishes its signing keys and official hiring channels in hiring.json on its own website and seals each offer letter with an Ed25519 signature carried in a QR code; a student scans it or uploads the offer. OfferSeal reads the QR code, PDF, photo, Word file or email, verifies the signature against the company's file, runs 21 warning-sign checks that quote their evidence, and shows a report with what to do next. The offer is read in memory and never stored; only counts are kept.</desc>
+          <defs><marker id="offerseal-ahv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="dg-head" d="M0 0L10 5L0 10z"/></marker></defs>
+          <rect class="dg-box dg-io" x="2" y="2" width="296" height="78" rx="12"/>
+          <text class="dg-title" x="18" y="34">Company</text>
+          <text class="dg-sub" x="18" y="58">keys and channels in hiring.json</text>
+          <path class="dg-arrow" d="M150.0 83v23" marker-end="url(#offerseal-ahv)"/>
+          <rect class="dg-box dg-step" x="2" y="110" width="296" height="78" rx="12"/>
+          <circle class="dg-num" cx="276" cy="134" r="11"/>
+          <text class="dg-num-t" x="276" y="138.5" text-anchor="middle">1</text>
+          <text class="dg-title" x="18" y="142">Seal</text>
+          <text class="dg-sub" x="18" y="166">Ed25519 JWS, a QR on the letter</text>
+          <path class="dg-arrow" d="M150.0 191v23" marker-end="url(#offerseal-ahv)"/>
+          <rect class="dg-box dg-step" x="2" y="218" width="296" height="78" rx="12"/>
+          <circle class="dg-num" cx="276" cy="242" r="11"/>
+          <text class="dg-num-t" x="276" y="246.5" text-anchor="middle">2</text>
+          <text class="dg-title" x="18" y="250">Read</text>
+          <text class="dg-sub" x="18" y="274">QR, PDF, photo, Word or email</text>
+          <path class="dg-arrow" d="M150.0 299v23" marker-end="url(#offerseal-ahv)"/>
+          <rect class="dg-box dg-step" x="2" y="326" width="296" height="78" rx="12"/>
+          <circle class="dg-num" cx="276" cy="350" r="11"/>
+          <text class="dg-num-t" x="276" y="354.5" text-anchor="middle">3</text>
+          <text class="dg-title" x="18" y="358">Verify</text>
+          <text class="dg-sub" x="18" y="382">signature, key, letter unchanged</text>
+          <path class="dg-arrow" d="M150.0 407v23" marker-end="url(#offerseal-ahv)"/>
+          <rect class="dg-box dg-step" x="2" y="434" width="296" height="78" rx="12"/>
+          <circle class="dg-num" cx="276" cy="458" r="11"/>
+          <text class="dg-num-t" x="276" y="462.5" text-anchor="middle">4</text>
+          <text class="dg-title" x="18" y="466">Check</text>
+          <text class="dg-sub" x="18" y="490">21 warning signs, words quoted</text>
+          <path class="dg-arrow" d="M150.0 515v23" marker-end="url(#offerseal-ahv)"/>
+          <rect class="dg-box" x="2" y="542" width="296" height="78" rx="12"/>
+          <text class="dg-title" x="18" y="574">Report</text>
+          <text class="dg-sub" x="18" y="598">proof, warnings, what to do next</text>
+          <path class="dg-arrow" d="M150.0 623v23" marker-end="url(#offerseal-ahv)"/>
+          <rect class="dg-box dg-store" x="2" y="650" width="296" height="78" rx="12"/>
+          <path class="dg-store-line" d="M14 658h272"/>
+          <text class="dg-title" x="18" y="682">Counts</text>
+          <text class="dg-sub" x="18" y="706">only counts kept, never the offer</text>
+          <path class="dg-side" d="M302 257.0H324M302 365.0H324M302 473.0H324M302 581.0H324M324 257.0V581.0"/>
+          </svg>
+          <p class="diagram-note">Dashed bracket: the offer is read in memory, never stored and never logged.</p>
+        </figure>
+        <ol class="steps reveal">
+          <li><p><strong>Publish.</strong> The company puts <code>/.well-known/hiring.json</code> on its own website: its public signing keys, official email domains, hiring numbers and agencies, and whether it ever charges candidates. A form makes the file and refuses a pasted private key.</p></li>
+          <li><p><strong>Seal.</strong> The offer's details are signed with Ed25519 as a compact JWS, in the browser (the private key never leaves it) or with the CLI, one letter at a time or up to 200 from an HR system's CSV export. The QR code holds a link with the code after <code>#</code>, so it never reaches a server log.</p></li>
+          <li><p><strong>Read.</strong> A student scans the QR code or brings the offer as pasted text, a PDF, a Word file, a screenshot or phone photo (Tesseract OCR), an <code>.eml</code> email, or a photo of the QR code (zxing-cpp).</p></li>
+          <li><p><strong>Verify.</strong> OfferSeal fetches the company's file over HTTPS, connecting only to public addresses, and checks the signature, whether the key is active, retired or revoked, the offer's dates, and whether the letter matches what was signed.</p></li>
+          <li><p><strong>Check.</strong> 21 warning-sign checks run whether or not the letter is signed: fees and deposits, payment details, OTP requests, free-mail senders, big-employer names on other domains, pressure, chat-only hiring and risky links. Each finding quotes the words that triggered it, and “could not verify” is a normal result.</p></li>
+          <li><p><strong>Report.</strong> A proof line and a warning line, every check with its evidence, the official website of the company the offer names when it can be found, and what to do next, from confirming with the company to a cybercrime complaint draft.</p></li>
+        </ol>
+      </div>
+    </section>
+    <section class="section" id="decisions">
+      <div class="section-head reveal">
+        <h2><span class="label">(03)</span><span class="h-mask"><span>Key decisions</span></span></h2>
+        <span class="label">6 choices</span>
+      </div>
+      <div class="case-body">
+        <ol class="decisions">
+          <li class="reveal">
+            <h3>Proof first, warning signs second</h3>
+            <p>A market check found free warning-sign checkers already exist, so the second draft of the scope put proof first: a signature answers who sent the letter, which no wording check can. The warning signs still run on every offer, because a signature proves the sender, not that the employer is honest.</p>
+          </li>
+          <li class="reveal">
+            <h3>Never a verdict</h3>
+            <p>Every check reports a signal with the quoted words behind it, “could not verify” is a normal result, and nothing calls a company a fraud. The accuracy gate counts false alarms on genuine offers as well as scams caught.</p>
+          </li>
+          <li class="reveal">
+            <h3>Open standards on the company’s own domain</h3>
+            <p>Keys are JWK and signatures compact JWS with Ed25519 only, so there is no algorithm confusion. The file lives at <code>/.well-known/hiring.json</code>, like <code>security.txt</code>: the domain itself is the proof and there are no accounts to run. The spec is published as a draft with a JSON Schema.</p>
+          </li>
+          <li class="reveal">
+            <h3>Untrusted input, handled defensively</h3>
+            <p>Uploads are read in memory and capped (5 MB, 40 megapixels, 30 pages, 1,000 parts in a Word file). The company-file fetch is HTTPS-only, connects only to public IP addresses checked on the address actually used, and follows same-site redirects only; codes over 4 KB are refused.</p>
+          </li>
+          <li class="reveal">
+            <h3>Privacy by design</h3>
+            <p>Offers are never stored or logged and there is no access log. The browser draws the QR code itself, so sealing a letter sends nothing, and the opt-in history stays in the student’s browser. The only optional database holds counts.</p>
+          </li>
+          <li class="reveal">
+            <h3>Measured honestly, gated in CI</h3>
+            <p>60 synthetic samples (Hinglish, Hindi and screenshots among them) and 28 signed-letter fixtures run in CI against a recorded baseline and fixed floors: at least 90% of scams warned about, at most 5% of genuine offers flagged. Every sample is labelled synthetic, so the numbers show the checks are wired correctly, not real-world accuracy.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+    <section class="section" id="proof">
+      <div class="section-head reveal">
+        <h2><span class="label">(04)</span><span class="h-mask"><span>Proof</span></span></h2>
+        <span class="label">Tests · CI · stack</span>
+      </div>
+      <div class="case-body">
+        <dl class="stats reveal">
+          <div><dt>pytest tests, 96% coverage</dt><dd data-count>1165</dd></div>
+          <div><dt>CI on Python 3.11 and 3.12, with Ruff and mypy</dt><dd>Passing</dd></div>
+          <div><dt>end-to-end checks, passing on the live site</dt><dd data-count>41</dd></div>
+        </dl>
+        <p class="proof-note reveal">The 28 signed-letter fixtures cover edited letters, a real code copied onto someone else’s letter, retired and revoked keys, wrong keys, forged algorithms (<code>none</code>, HS256, RS256 and injected key headers), redirects to private addresses and a look-alike domain. On the synthetic harness, all 28 give their expected result, 32 of 32 seed scams get at least one warning and 0 of 28 genuine offers get a false alarm, in under 10 ms per text offer (p95, offline). CI builds a Docker image, runs 41 end-to-end checks against it, seals a letter in headless Chrome to check the QR code is drawn in the page, and gates the meaning match used by the CV check. Before going public the project was hardened: a strict Content Security Policy with Trusted Types, dependencies locked with hashes, GitHub Actions pinned to commit SHAs, CodeQL and OpenSSF Scorecard, secret scanning with push protection, and deploys that only <code>main</code> can trigger. <a href="https://github.com/vishnuatgit/OfferSeal/actions/workflows/ci.yml" target="_blank" rel="noopener">CI runs <span aria-hidden="true">↗</span></a></p>
+        <ul class="stack reveal" aria-label="Stack"><li>Python 3.11+</li><li>FastAPI</li><li>Uvicorn</li><li>Jinja2</li><li>pydantic</li><li>cryptography (Ed25519)</li><li>pypdf</li><li>Tesseract</li><li>zxing-cpp</li><li>segno</li><li>model2vec</li><li>pytest</li><li>Ruff</li><li>mypy</li><li>GitHub Actions</li><li>Docker</li></ul>
+      </div>
+    </section>
+    <section class="section" id="sdlc">
+      <div class="section-head reveal">
+        <h2><span class="label">(05)</span><span class="h-mask"><span>How it was built</span></span></h2>
+        <span class="label">Software development lifecycle</span>
+      </div>
+      <div class="case-body">
+        <ol class="steps reveal">
+          <li><p><strong>Plan.</strong> A written scope, business requirements and a data plan. A market check found free warning-sign checkers already exist, so the second draft of the scope put proof first.</p></li>
+          <li><p><strong>Design.</strong> Specs for <code>hiring.json</code> (draft 0.1, with a JSON Schema) and for a college’s recruiter list, and one engine behind the web pages, the API, the CLI, the Python library and the Telegram bot.</p></li>
+          <li><p><strong>Build.</strong> Short-lived branches and 41 pull requests into <code>main</code>, pinned dependencies, Ruff and mypy.</p></li>
+          <li><p><strong>Test.</strong> 1,165 tests at 96% coverage, the accuracy gate, an end-to-end smoke test, a browser test and a meaning-match gate on every pull request.</p></li>
+          <li><p><strong>Deploy.</strong> A Docker image on Render’s free plan, from a Blueprint. <code>main</code> only takes pull requests whose checks pass, Render deploys a commit once its checks pass, and only <code>main</code> can use the production environment.</p></li>
+          <li><p><strong>Maintain.</strong> Dependabot, CodeQL and OpenSSF Scorecard on every change, a changelog, and a security policy with private reporting.</p></li>
+        </ol>
+        <p class="proof-note reveal">Done: the live site passed the 41 end-to-end checks and the browser sealing test on 2026-12-11, and an accessibility check of every page found no problems in either theme, on a computer and a phone. Not done yet: testing with real users, a real, consented set of scam messages, and the PyPI release. <a href="https://github.com/vishnuatgit/OfferSeal/blob/main/docs/build-plan.md" target="_blank" rel="noopener">Build plan <span aria-hidden="true">↗</span></a></p>
+      </div>
+    </section>
+    <section class="section" id="screens">
+      <div class="section-head reveal">
+        <h2><span class="label">(06)</span><span class="h-mask"><span>Screenshots</span></span></h2>
+        <span class="label">Synthetic offers</span>
+      </div>
+      <div class="case-body shots">
+          <figure class="reveal">
+            <a href="../images/projects/offerseal/verified.jpg" target="_blank" rel="noopener" aria-label="Open this screenshot full size">
+              <picture><source type="image/webp" srcset="../images/projects/offerseal/verified-600.webp 600w, ../images/projects/offerseal/verified-750.webp 750w, ../images/projects/offerseal/verified-900.webp 900w, ../images/projects/offerseal/verified.webp 1200w" sizes="(min-width: 761px) 44vw, calc(100vw - 32px)"><img src="../images/projects/offerseal/verified.jpg" srcset="../images/projects/offerseal/verified-600.jpg 600w, ../images/projects/offerseal/verified-900.jpg 900w, ../images/projects/offerseal/verified.jpg 1200w" sizes="(min-width: 761px) 44vw, calc(100vw - 32px)" width="1200" height="750" loading="lazy" decoding="async" alt="A sealed demo letter checked: signed by demo.offerseal.test, no warning signs found, the signed name, role, start date and pay, and what to do next"></picture>
+            </a>
+            <figcaption>A sealed letter: who signed it, what they signed and what to do next.</figcaption>
+          </figure>
+          <figure class="reveal">
+            <a href="../images/projects/offerseal/home.jpg" target="_blank" rel="noopener" aria-label="Open this screenshot full size">
+              <picture><source type="image/webp" srcset="../images/projects/offerseal/home-600.webp 600w, ../images/projects/offerseal/home-750.webp 750w, ../images/projects/offerseal/home-900.webp 900w, ../images/projects/offerseal/home.webp 1200w" sizes="(min-width: 761px) 44vw, calc(100vw - 32px)"><img src="../images/projects/offerseal/home.jpg" srcset="../images/projects/offerseal/home-600.jpg 600w, ../images/projects/offerseal/home-900.jpg 900w, ../images/projects/offerseal/home.jpg 1200w" sizes="(min-width: 761px) 44vw, calc(100vw - 32px)" width="1200" height="750" loading="lazy" decoding="async" alt="The OfferSeal home page: paste an offer or upload a file, with example offers to try"></picture>
+            </a>
+            <figcaption>The home page: paste an offer, upload a file or try an example.</figcaption>
+          </figure>
+          <figure class="reveal">
+            <a href="../images/projects/offerseal/sign.jpg" target="_blank" rel="noopener" aria-label="Open this screenshot full size">
+              <picture><source type="image/webp" srcset="../images/projects/offerseal/sign-600.webp 600w, ../images/projects/offerseal/sign-750.webp 750w, ../images/projects/offerseal/sign-900.webp 900w, ../images/projects/offerseal/sign.webp 1200w" sizes="(min-width: 761px) 44vw, calc(100vw - 32px)"><img src="../images/projects/offerseal/sign.jpg" srcset="../images/projects/offerseal/sign-600.jpg 600w, ../images/projects/offerseal/sign-900.jpg 900w, ../images/projects/offerseal/sign.jpg 1200w" sizes="(min-width: 761px) 44vw, calc(100vw - 32px)" width="1200" height="750" loading="lazy" decoding="async" alt="The Seal an offer letter page for companies: make a signing key in the browser, fill in the letter and get the QR code"></picture>
+            </a>
+            <figcaption>For companies: sealing happens in the browser, and the private key never leaves it.</figcaption>
+          </figure>
+          <figure class="reveal">
+            <a href="../images/projects/offerseal/ats.jpg" target="_blank" rel="noopener" aria-label="Open this screenshot full size">
+              <picture><source type="image/webp" srcset="../images/projects/offerseal/ats-600.webp 600w, ../images/projects/offerseal/ats-750.webp 750w, ../images/projects/offerseal/ats-900.webp 900w, ../images/projects/offerseal/ats.webp 1200w" sizes="(min-width: 761px) 44vw, calc(100vw - 32px)"><img src="../images/projects/offerseal/ats.jpg" srcset="../images/projects/offerseal/ats-600.jpg 600w, ../images/projects/offerseal/ats-900.jpg 900w, ../images/projects/offerseal/ats.jpg 1200w" sizes="(min-width: 761px) 44vw, calc(100vw - 32px)" width="1200" height="750" loading="lazy" decoding="async" alt="The CV check: upload a CV and paste a job description to see the match and what to improve"></picture>
+            </a>
+            <figcaption>The CV check: a match against the job description, with the student's own lines quoted.</figcaption>
+          </figure>
+      </div>
+    </section>
+    <section class="section" id="limits">
+      <div class="section-head reveal">
+        <h2><span class="label">(07)</span><span class="h-mask"><span>Limitations</span></span></h2>
+        <span class="label">Honestly</span>
+      </div>
+      <div class="case-body reveal">
+        <ul class="limits">
+          <li><strong>Synthetic evaluation.</strong> Every sample was written alongside the rules, so the numbers show the checks are wired correctly, not how well they work on real offers; a real, consented set is next.</li>
+          <li><strong>A signature proves the domain, not honesty.</strong> A scammer can sign from a domain they own, which is why the domain and the warning signs are always shown.</li>
+          <li><strong>Proof needs adoption.</strong> Until companies publish <code>hiring.json</code>, most offers get the warning-sign checks only.</li>
+          <li><strong>Rules, not a trained classifier.</strong> New scam wording can slip through, and “no warning signs” never means an offer is real. OCR depends on the photo, and the Hindi pages are a beta.</li>
+          <li><strong>One process on free hosting.</strong> The rate limit lives in memory and resets on restart, and the free service sleeps after 15 quiet minutes.</li>
+        </ul>
+        <!-- Try it: the same Code and Live demo links as the top of the page, for readers who reached the end -->
+        <div class="actions case-actions case-actions-end reveal">
+          <a class="btn btn-solid" href="https://github.com/vishnuatgit/OfferSeal" target="_blank" rel="noopener">Code <span class="sr-only">on GitHub</span><span class="arr arr-ne" aria-hidden="true">↗</span></a>
+          <a class="btn btn-ghost" data-demo="offerseal" hidden>Live demo <span class="arr arr-ne" aria-hidden="true">↗</span></a>
+          <span class="demo-note" data-demo-note="offerseal" hidden>may take a minute to wake (free hosting)</span>
+        </div>
+      </div>
+    </section>
+
+    <a class="case-next reveal" href="archlens.html">
+      <span class="label">Next case study</span>
+      <span class="case-next-title">ArchLens</span>
+      <span class="case-next-arrow" aria-hidden="true">↗</span>
+      <p>Scores any public GitHub repository from 0 to 100 across seven engineering dimensions and checks its dependencies for known vulnerabilities, as a web app, a REST API, a CLI and a GitHub Action.</p>
+    </a>
+  </main>
+
+  <!-- ===================== CONTACT ===================== -->
+  <footer class="contact" id="contact">
+    <span class="label" role="heading" aria-level="2">(08) Contact</span>
+    <p class="contact-kicker reveal">Have an internship, project or idea in mind?</p>
+    <a class="contact-mail reveal" href="mailto:jayanthvishnu9@gmail.com" data-copy-email><span class="cm-mask"><span>Let's ship something.</span></span><span class="cm-arrow" aria-hidden="true">↗</span></a>
+    <!-- "Email" and the headline open Gmail on a computer and the mail app on a phone, and copy the address with a toast; "Share" shows only where there is a share sheet (phones and tablets). See js/contact.js -->
+    <ul class="cm-options" aria-label="Ways to contact me">
+      <li><a href="mailto:jayanthvishnu9@gmail.com?subject=Hello%20from%20your%20portfolio" data-copy-email>Email</a></li>
+      <li><a href="https://www.linkedin.com/in/vishnujayanth/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/vishnuatgit" target="_blank" rel="noopener">GitHub</a></li>
+      <li hidden><button type="button" data-share>Share</button></li>
+    </ul>
+
+    <div class="contact-foot">
+      <ul class="socials">
+        <li><a href="https://github.com/vishnuatgit" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/vishnujayanth/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="../resume.pdf" target="_blank" rel="noopener">Résumé</a></li>
+        <li><a href="mailto:jayanthvishnu9@gmail.com">jayanthvishnu9@gmail.com</a></li>
+      </ul>
+      <p>© <span id="year">2026</span> Chandana Vishnu Jayanth</p>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+  <script src="../script.js" defer></script>
+  <script src="../js/contact.js" defer></script>
+  <script src="../js/reel.js" defer></script>
+</body>
+</html>

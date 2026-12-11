@@ -5,7 +5,7 @@ My portfolio: a home page, one case study per project and a 404 page, in plain H
 ```
 portfolio/
 ├── index.html        the home page
-├── projects/         one case study per project: archlens.html, deepbell.html, supplytrace.html
+├── projects/         one case study per project: archlens.html, deepbell.html, supplytrace.html, offerseal.html
 ├── 404.html          shown by GitHub Pages for any address that does not exist
 ├── style.css         colours, fonts, layout, animation (every page)
 ├── projects.css      extra styles for the case studies and the 404 page
@@ -44,7 +44,7 @@ Every place you might change is marked with an `EDIT` comment. Search for `EDIT`
 | Page title and link-preview text | `<head>` in `index.html` |
 | Headline (three lines) and intro | `.hero` |
 | Projects on the home page | `.projects`, one `<li>` per project |
-| Proof line above the buttons ("3 live demos · 1,069 tests · CI passing") | `.hero-proof`; 1,069 is the three projects' tests added up, the same number as in `#about` |
+| Proof line above the buttons ("4 live demos · 2,234 tests · CI passing") | `.hero-proof`; 2,234 is the four projects' tests added up, the same number as in `#about` |
 | Test counts ("525 tests · CI passing") | `.p-proof` on the home page and the Proof section of each case study; keep them equal |
 | One measured number per project ("Load test: 30 s stalls fixed, p95 510 ms") | `.p-stat` on the home page; it links to the case-study section that explains it, so keep the two equal |
 | Jump links under each case study's cover | `.case-toc` in `projects/<name>.html`; one link per section `id`. On a computer they stay under the header and the current section is marked (`script.js`); left out of the PDFs |
@@ -64,6 +64,7 @@ const LIVE_DEMOS = {
   archlens: 'https://archlens-xhxr.onrender.com',
   deepbell: 'https://deepbell.onrender.com',
   supplytrace: 'https://supplytrace-fkpq.onrender.com',
+  offerseal: 'https://offerseal.onrender.com',
 };
 ```
 
@@ -86,7 +87,7 @@ GitHub Pages serves `404.html` for any address that does not exist, at any depth
 
 ### Update project screenshots
 
-Each project has one screenshot in `images/projects/` (`archlens.jpg`, `deepbell.jpg`, `supplytrace.jpg`).
+Each project has one screenshot in `images/projects/` (`archlens.jpg`, `deepbell.jpg`, `supplytrace.jpg`, `offerseal.jpg`).
 
 1. Run the project locally and take a browser screenshot at **1440×900** (16:10).
 2. Resize it to **1200×750** and save it as a JPG over the old file, keeping the same name. Keep each image under about 250 KB; <https://squoosh.app> compresses them in the browser.
