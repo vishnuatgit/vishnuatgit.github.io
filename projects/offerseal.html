@@ -87,7 +87,7 @@
       <dl class="case-facts">
         <div><dt class="label">Year</dt><dd>2026</dd></div>
         <div><dt class="label">Built with</dt><dd>FastAPI · Ed25519 (JWS) · Tesseract OCR</dd></div>
-        <div><dt class="label">Proof</dt><dd><span class="p-proof"><a href="https://github.com/vishnuatgit/OfferSeal/actions/workflows/ci.yml" target="_blank" rel="noopener">1,157 tests · CI passing</a></span></dd></div>
+        <div><dt class="label">Proof</dt><dd><span class="p-proof"><a href="https://github.com/vishnuatgit/OfferSeal/actions/workflows/ci.yml" target="_blank" rel="noopener">1,228 tests · CI passing</a></span></dd></div>
         <div><dt class="label">Source</dt><dd><a href="https://github.com/vishnuatgit/OfferSeal" target="_blank" rel="noopener">github.com/vishnuatgit/OfferSeal</a></dd></div>
         <div><dt class="label">Install</dt><dd>From <a href="https://github.com/vishnuatgit/OfferSeal#install-the-command-line-tool" target="_blank" rel="noopener">GitHub</a> today · PyPI release next</dd></div>
       </dl>
@@ -110,6 +110,7 @@
     <nav class="case-toc label" aria-label="On this page">
       <span>On this page</span>
       <a href="#problem">Problem</a>
+      <a href="#uses">What each side gets</a>
       <a href="#how">How it works</a>
       <a href="#decisions">Key decisions</a>
       <a href="#proof">Proof</a>
@@ -127,12 +128,37 @@
           <p class="lead">An offer letter is easy to fake, and a student can't tell <em>who</em> sent it.</p>
           <p>Letterheads, logos and recruiter names are easy to copy. Big employers prove their offers with signatures or portals, but the small companies and startups that hire most freshers in India have no free way to do the same, and the free checkers that exist only guess from the wording.</p>
           <p>OfferSeal gives any company a free way to prove its offers, and gives students and freshers evidence when there is no proof: every warning quotes the words behind it, and it never calls a company a fraud.</p>
-          <p>It serves both sides of hiring. <strong>Students and freshers</strong> verify a sealed letter, check an unsigned offer, a recruiter’s contact details or their own CV, and get a cybercrime complaint draft when something is wrong. <strong>Companies</strong> publish their <code>hiring.json</code>, seal letters one at a time or up to 200 from a CSV, check their file, and screen CVs blind. <strong>Placement cells</strong> share their list of campus recruiters.</p>
+      </div>
+    </section>
+    <section class="section" id="uses">
+      <div class="section-head reveal">
+        <h2><span class="label">(02)</span><span class="h-mask"><span>What each side gets</span></span></h2>
+        <span class="label">Free · no account</span>
+      </div>
+      <div class="case-body">
+        <ol class="decisions">
+          <li class="reveal">
+            <h3>Students and freshers</h3>
+            <p>Check an offer from pasted text, a PDF, an email, a screenshot or an Android phone’s Share menu, in English, Hinglish or Hindi. The report comes with a note asking the company to confirm, a cybercrime complaint draft when something looks wrong, and a summary to share with family that never repeats the offer’s words. There is a check for a recruiter’s contact details and one for a CV before applying.</p>
+          </li>
+          <li class="reveal">
+            <h3>Companies</h3>
+            <p>Publish one small file, then seal letters in the browser, one at a time or up to 200 from a CSV. The QR code goes straight onto the letter’s own PDF. Interview invitations and internship certificates can be sealed too, a letter can be withdrawn, a badge for the careers page invites candidates to check, and CVs can be screened with names hidden.</p>
+          </li>
+          <li class="reveal">
+            <h3>Placement cells</h3>
+            <p>Turn a spreadsheet of campus recruiters into a list on the college’s own website, with a link and a printable poster for students. An offer that uses a listed recruiter’s name but comes from another address gets flagged. No student data goes in the file.</p>
+          </li>
+          <li class="reveal">
+            <h3>Developers</h3>
+            <p>The same checks as a JSON API, a command line and a Python library, plus an optional Telegram bot. Both file formats are open draft specs, so other tools can read them.</p>
+          </li>
+        </ol>
       </div>
     </section>
     <section class="section" id="how">
       <div class="section-head reveal">
-        <h2><span class="label">(02)</span><span class="h-mask"><span>How it works</span></span></h2>
+        <h2><span class="label">(03)</span><span class="h-mask"><span>How it works</span></span></h2>
         <span class="label">From the README</span>
       </div>
       <div class="case-body">
@@ -242,7 +268,7 @@
     </section>
     <section class="section" id="decisions">
       <div class="section-head reveal">
-        <h2><span class="label">(03)</span><span class="h-mask"><span>Key decisions</span></span></h2>
+        <h2><span class="label">(04)</span><span class="h-mask"><span>Key decisions</span></span></h2>
         <span class="label">6 choices</span>
       </div>
       <div class="case-body">
@@ -276,12 +302,12 @@
     </section>
     <section class="section" id="proof">
       <div class="section-head reveal">
-        <h2><span class="label">(04)</span><span class="h-mask"><span>Proof</span></span></h2>
+        <h2><span class="label">(05)</span><span class="h-mask"><span>Proof</span></span></h2>
         <span class="label">Tests · CI · stack</span>
       </div>
       <div class="case-body">
         <dl class="stats reveal">
-          <div><dt>pytest tests, 96% coverage</dt><dd data-count>1157</dd></div>
+          <div><dt>pytest tests, 96% coverage</dt><dd data-count>1228</dd></div>
           <div><dt>CI on Python 3.11 and 3.12, with Ruff and mypy</dt><dd>Passing</dd></div>
           <div><dt>end-to-end checks, passing on the live site</dt><dd data-count>41</dd></div>
         </dl>
@@ -291,24 +317,24 @@
     </section>
     <section class="section" id="sdlc">
       <div class="section-head reveal">
-        <h2><span class="label">(05)</span><span class="h-mask"><span>How it was built</span></span></h2>
+        <h2><span class="label">(06)</span><span class="h-mask"><span>How it was built</span></span></h2>
         <span class="label">Software development lifecycle</span>
       </div>
       <div class="case-body">
         <ol class="steps reveal">
           <li><p><strong>Plan.</strong> A written scope, business requirements and a data plan. A market check found free warning-sign checkers already exist, so the second draft of the scope put proof first.</p></li>
           <li><p><strong>Design.</strong> Specs for <code>hiring.json</code> (draft 0.1, with a JSON Schema) and for a college’s recruiter list, and one engine behind the web pages, the API, the CLI, the Python library and the Telegram bot.</p></li>
-          <li><p><strong>Build.</strong> Short-lived branches and 44 pull requests into <code>main</code>, pinned dependencies, Ruff and mypy.</p></li>
-          <li><p><strong>Test.</strong> 1,157 tests at 96% coverage, the accuracy gate, an end-to-end smoke test, a browser test and a meaning-match gate on every pull request.</p></li>
+          <li><p><strong>Build.</strong> Short-lived branches and 49 merged pull requests into <code>main</code>, pinned dependencies, Ruff and mypy.</p></li>
+          <li><p><strong>Test.</strong> 1,228 tests at 96% coverage, the accuracy gate, an end-to-end smoke test, a browser test and a meaning-match gate on every pull request.</p></li>
           <li><p><strong>Deploy.</strong> A Docker image on Render’s free plan, from a Blueprint. <code>main</code> only takes pull requests whose checks pass, CI calls Render’s deploy hook once every check on <code>main</code> passes, and only <code>main</code> can use the production environment.</p></li>
           <li><p><strong>Maintain.</strong> Dependabot, CodeQL and OpenSSF Scorecard on every change, a changelog, and a security policy with private reporting.</p></li>
         </ol>
-        <p class="proof-note reveal">Done: the live site passed the 41 end-to-end checks and the browser sealing test on 2026-12-11, and an accessibility check of every page found no problems in either theme, on a computer and a phone. Not done yet: testing with real users, a real, consented set of scam messages, and the PyPI release. <a href="https://github.com/vishnuatgit/OfferSeal/blob/main/docs/build-plan.md" target="_blank" rel="noopener">Build plan <span aria-hidden="true">↗</span></a></p>
+        <p class="proof-note reveal">Done: the live site passed the 41 end-to-end checks on 2026-12-12 and the browser sealing test on 2026-12-11, and an accessibility check of every page found no problems in either theme, on a computer and a phone. Not done yet: testing with real users, a real, consented set of scam messages, and the PyPI release. <a href="https://github.com/vishnuatgit/OfferSeal/blob/main/docs/build-plan.md" target="_blank" rel="noopener">Build plan <span aria-hidden="true">↗</span></a></p>
       </div>
     </section>
     <section class="section" id="screens">
       <div class="section-head reveal">
-        <h2><span class="label">(06)</span><span class="h-mask"><span>Screenshots</span></span></h2>
+        <h2><span class="label">(07)</span><span class="h-mask"><span>Screenshots</span></span></h2>
         <span class="label">Synthetic offers</span>
       </div>
       <div class="case-body shots">
@@ -332,15 +358,27 @@
           </figure>
           <figure class="reveal">
             <a href="../images/projects/offerseal/ats.jpg" target="_blank" rel="noopener" aria-label="Open this screenshot full size">
-              <picture><source type="image/webp" srcset="../images/projects/offerseal/ats-600.webp 600w, ../images/projects/offerseal/ats-750.webp 750w, ../images/projects/offerseal/ats-900.webp 900w, ../images/projects/offerseal/ats.webp 1200w" sizes="(min-width: 761px) 44vw, calc(100vw - 32px)"><img src="../images/projects/offerseal/ats.jpg" srcset="../images/projects/offerseal/ats-600.jpg 600w, ../images/projects/offerseal/ats-900.jpg 900w, ../images/projects/offerseal/ats.jpg 1200w" sizes="(min-width: 761px) 44vw, calc(100vw - 32px)" width="1200" height="750" loading="lazy" decoding="async" alt="The CV check: upload a CV and paste a job description to see the match and what to improve"></picture>
+              <picture><source type="image/webp" srcset="../images/projects/offerseal/ats-600.webp 600w, ../images/projects/offerseal/ats-750.webp 750w, ../images/projects/offerseal/ats-900.webp 900w, ../images/projects/offerseal/ats.webp 1200w" sizes="(min-width: 761px) 44vw, calc(100vw - 32px)"><img src="../images/projects/offerseal/ats.jpg" srcset="../images/projects/offerseal/ats-600.jpg 600w, ../images/projects/offerseal/ats-900.jpg 900w, ../images/projects/offerseal/ats.jpg 1200w" sizes="(min-width: 761px) 44vw, calc(100vw - 32px)" width="1200" height="750" loading="lazy" decoding="async" alt="A CV check of a made-up CV: 67% match with the job, how the score is worked out, how well hiring software can read it, and what to fix first"></picture>
             </a>
-            <figcaption>The CV check: a match against the job description, with the student's own lines quoted.</figcaption>
+            <figcaption>The CV check, on a made-up CV: the match, how it is worked out and what to fix first.</figcaption>
+          </figure>
+          <figure class="reveal">
+            <a href="../images/projects/offerseal/more.jpg" target="_blank" rel="noopener" aria-label="Open this screenshot full size">
+              <picture><source type="image/webp" srcset="../images/projects/offerseal/more-600.webp 600w, ../images/projects/offerseal/more-750.webp 750w, ../images/projects/offerseal/more-900.webp 900w, ../images/projects/offerseal/more.webp 1200w" sizes="(min-width: 761px) 44vw, calc(100vw - 32px)"><img src="../images/projects/offerseal/more.jpg" srcset="../images/projects/offerseal/more-600.jpg 600w, ../images/projects/offerseal/more-900.jpg 900w, ../images/projects/offerseal/more.jpg 1200w" sizes="(min-width: 761px) 44vw, calc(100vw - 32px)" width="1200" height="750" loading="lazy" decoding="async" alt="The rest of the OfferSeal home page: check from the phone's Share menu, what to do after paying, the CV check, Hindi, colleges and a forged-letter demo"></picture>
+            </a>
+            <figcaption>More help on the home page: the phone’s Share menu, Hindi, colleges and a forged-letter demo.</figcaption>
+          </figure>
+          <figure class="reveal">
+            <a href="../images/projects/offerseal/badge.jpg" target="_blank" rel="noopener" aria-label="Open this screenshot full size">
+              <picture><source type="image/webp" srcset="../images/projects/offerseal/badge-600.webp 600w, ../images/projects/offerseal/badge-750.webp 750w, ../images/projects/offerseal/badge-900.webp 900w, ../images/projects/offerseal/badge.webp 1200w" sizes="(min-width: 761px) 44vw, calc(100vw - 32px)"><img src="../images/projects/offerseal/badge.jpg" srcset="../images/projects/offerseal/badge-600.jpg 600w, ../images/projects/offerseal/badge-900.jpg 900w, ../images/projects/offerseal/badge.jpg 1200w" sizes="(min-width: 761px) 44vw, calc(100vw - 32px)" width="1200" height="750" loading="lazy" decoding="async" alt="A company's finished hiring.json, with a badge for its careers page and a line for its letters, each with a Copy button"></picture>
+            </a>
+            <figcaption>For companies: the finished file, with a badge and a line that invite candidates to check.</figcaption>
           </figure>
       </div>
     </section>
     <section class="section" id="limits">
       <div class="section-head reveal">
-        <h2><span class="label">(07)</span><span class="h-mask"><span>Limitations</span></span></h2>
+        <h2><span class="label">(08)</span><span class="h-mask"><span>Limitations</span></span></h2>
         <span class="label">Honestly</span>
       </div>
       <div class="case-body reveal">
@@ -370,7 +408,7 @@
 
   <!-- ===================== CONTACT ===================== -->
   <footer class="contact" id="contact">
-    <span class="label" role="heading" aria-level="2">(08) Contact</span>
+    <span class="label" role="heading" aria-level="2">(09) Contact</span>
     <p class="contact-kicker reveal">Have an internship, project or idea in mind?</p>
     <a class="contact-mail reveal" href="mailto:jayanthvishnu9@gmail.com" data-copy-email><span class="cm-mask"><span>Let's ship something.</span></span><span class="cm-arrow" aria-hidden="true">↗</span></a>
     <!-- "Email" and the headline open Gmail on a computer and the mail app on a phone, and copy the address with a toast; "Share" shows only where there is a share sheet (phones and tablets). See js/contact.js -->
