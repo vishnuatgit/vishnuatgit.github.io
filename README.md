@@ -44,7 +44,7 @@ Every place you might change is marked with an `EDIT` comment. Search for `EDIT`
 | Page title and link-preview text | `<head>` in `index.html` |
 | Headline (three lines) and intro | `.hero` |
 | Projects on the home page | `.projects`, one `<li>` per project |
-| Proof line above the buttons ("4 live demos · 2,235 tests · CI passing") | `.hero-proof`; 2,235 is the four projects' tests added up, the same number as in `#about` |
+| Proof line above the buttons ("4 live demos · 2,306 tests · CI passing") | `.hero-proof`; 2,306 is the four projects' tests added up, the same number as in `#about` |
 | Test counts ("526 tests · CI passing") | `.p-proof` on the home page and the Proof section of each case study; keep them equal |
 | One measured number per project ("Load test: 30 s stalls fixed, p95 510 ms") | `.p-stat` on the home page; it links to the case-study section that explains it, so keep the two equal |
 | Jump links under each case study's cover | `.case-toc` in `projects/<name>.html`; one link per section `id`. On a computer they stay under the header and the current section is marked (`script.js`); left out of the PDFs |
@@ -72,7 +72,7 @@ Each project's "Live demo ↗" link on the home page and on its case study reads
 
 ### Case studies
 
-Each page in `projects/` has the same sections: the one-line summary, The problem, How it works (an inline SVG diagram plus the steps), Key decisions, Proof (tests, CI, stack), Screenshots and Limitations, then a link to the next case study. Every fact comes from the project's own README; when a README changes (a new test count, a new limitation), change the page to match.
+Each page in `projects/` has the same sections: the one-line summary, The problem, How it works (an inline SVG diagram plus the steps), Key decisions, Proof (tests, CI, stack), Screenshots and Limitations, then a link to the next case study. OfferSeal's page also has What each side gets, because it serves students, companies and placement cells. Every fact comes from the project's own README; when a README changes (a new test count, a new limitation), change the page to match.
 
 - **The diagram** has two versions in the page: `.diagram-wide` (shown from 1240 px) and `.diagram-tall` (phones and tablets). Its colours come from the `.dg-*` classes in `projects.css`, which use the theme variables, so it follows light and dark mode. Edit the box text in both versions.
 - **Screenshots** live in `images/projects/<name>/`: 1200 × 750 JPGs under about 250 KB, with `width` and `height` set on the `<img>`. Each sits in a `<picture>` whose WebP `<source>` lists the WebP copies; run `python tools/make_images.py` after adding or replacing one.
@@ -109,9 +109,9 @@ Links inside the PDFs point to the live site.
 
 ### Update your résumé
 
-`resume.pdf` is your July 2026 résumé with the phone number removed, because the site is public and people can email you instead. `images/resume-preview.jpg` is a picture of its first page, shown in the Résumé section.
+`resume.pdf` is your December 2026 résumé with the phone number removed, because the site is public and people can email you instead. `images/resume-preview.jpg` is a picture of its first page, shown in the Résumé section.
 
-To update it, export the new résumé without your phone number, save it over `resume.pdf`, replace `images/resume-preview.jpg` with an image of the first page at about 1100 × 1430, and run `python tools/make_images.py images/resume-preview.jpg` for its WebP copies. Change "Updated July 2026" in the Résumé section to match.
+To update it, export the new résumé without your phone number, save it over `resume.pdf`, replace `images/resume-preview.jpg` with an image of the first page at about 1100 × 1430, and run `python tools/make_images.py images/resume-preview.jpg` for its WebP copies. Change "Updated December 2026" in the Résumé section to match.
 
 ## 3. Change the look
 

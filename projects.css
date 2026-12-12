@@ -415,7 +415,7 @@
     color-scheme: light;
   }
   html, body { background: #fff !important; }
-  .nav, .skip, .crumbs, .case-actions, .case-toc, .contact, .cm-toast, .lightbox { display: none !important; }
+  .nav, .skip, .crumbs, .case-actions, .case-toc, .case-next, .contact, .cm-toast, .lightbox { display: none !important; }
   .print-only { display: block; }
   .print-meta { margin: 0 0 18px; font-size: 12px; line-height: 1.6; color: var(--muted); }
   html.js .reveal { opacity: 1 !important; transform: none !important; }
@@ -425,6 +425,9 @@
   html.js .stats.reveal::before { transform: none !important; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .case-hero { padding-top: 0 !important; break-after: page; }   /* page 1 is a cover: title, facts, screenshot */
+  .case-summary { max-width: none; font-size: 17px; line-height: 1.5; margin-top: 18px; }   /* so the screenshot fits on the cover too */
+  .case-facts { margin-top: 24px; }
+  .case-cover { width: 92%; margin: 24px auto 0; }
   .section { padding-top: 40px; }
   .diagram-wrap { margin-left: 0; }
   .diagram-wide { display: block; }
