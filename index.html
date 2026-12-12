@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <!-- What this page may load: its own files, three.js (one exact version) and the demos' health checks.
+       The sha256 is the inline theme script's: after editing that script, run python tools/update_csp.py. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-5lFi2rAd/kDDxDoFhBuF1IS3j6Sd2ZaZBCEIEa69MEs=' https://cdn.jsdelivr.net/npm/three@0.185.1/build/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://archlens-xhxr.onrender.com https://deepbell.onrender.com https://supplytrace-fkpq.onrender.com https://offerseal.onrender.com; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- EDIT: page title and the text shown in Google results and link previews -->
@@ -109,8 +112,8 @@
       <div class="hero-foot">
         <p class="hero-intro">Hi, I'm Vishnu Jayanth. I build backend services and ML tools in Python, and four of them are live for you to try.</p>
         <div class="hero-cta">
-          <!-- EDIT: the small proof line: keep 2,226 equal to the number in the About section (the four projects' tests added up) -->
-          <p class="hero-proof">4 live demos · 2,226 tests · CI passing</p>
+          <!-- EDIT: the small proof line: keep 2,235 equal to the number in the About section (the four projects' tests added up) -->
+          <p class="hero-proof">4 live demos · 2,235 tests · CI passing</p>
           <div class="actions">
             <a class="btn btn-solid" href="#work" data-magnetic>See my work <span class="arr arr-se" aria-hidden="true">↘</span></a>
             <a class="btn btn-ghost" href="resume.pdf" target="_blank" rel="noopener">Résumé <span class="arr arr-ne" aria-hidden="true">↗</span></a>
@@ -163,7 +166,7 @@
               <span class="sr-only">(case study)</span>
             </a>
             <p class="p-more">
-              <span class="p-proof"><a href="https://github.com/vishnuatgit/ArchLens/actions/workflows/ci.yml" target="_blank" rel="noopener">525 tests · CI passing</a> · <a href="https://pypi.org/project/archlens-cli/" target="_blank" rel="noopener">on PyPI</a> · <a href="https://github.com/marketplace/actions/archlens-health-check" target="_blank" rel="noopener">on the Marketplace</a></span>
+              <span class="p-proof"><a href="https://github.com/vishnuatgit/ArchLens/actions/workflows/ci.yml" target="_blank" rel="noopener">526 tests · CI passing</a> · <a href="https://pypi.org/project/archlens-cli/" target="_blank" rel="noopener">on PyPI</a> · <a href="https://github.com/marketplace/actions/archlens-health-check" target="_blank" rel="noopener">on the Marketplace</a></span>
               <span class="p-stat"><a href="projects/archlens.html#decisions">Load test: 30 s stalls fixed, p95 510 ms</a></span>
               <a class="p-ext" href="https://github.com/vishnuatgit/ArchLens" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span><span class="sr-only">: ArchLens on GitHub</span></a>
               <a class="p-ext" data-demo="archlens" hidden>Live demo <span aria-hidden="true">↗</span><span class="sr-only">: ArchLens</span></a>
@@ -188,7 +191,7 @@
               <span class="sr-only">(case study)</span>
             </a>
             <p class="p-more">
-              <span class="p-proof"><a href="https://github.com/vishnuatgit/DeepBell/actions/workflows/ci.yml" target="_blank" rel="noopener">227 tests · CI passing</a> · <a href="https://pypi.org/project/deepbell/" target="_blank" rel="noopener">on PyPI</a></span>
+              <span class="p-proof"><a href="https://github.com/vishnuatgit/DeepBell/actions/workflows/ci.yml" target="_blank" rel="noopener">228 tests · CI passing</a> · <a href="https://pypi.org/project/deepbell/" target="_blank" rel="noopener">on PyPI</a></span>
               <span class="p-stat"><a href="projects/deepbell.html#proof">Benchmark: faults detected in 4 s, 0 false incidents</a></span>
               <a class="p-ext" href="https://github.com/vishnuatgit/DeepBell" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span><span class="sr-only">: DeepBell on GitHub</span></a>
               <a class="p-ext" data-demo="deepbell" hidden>Live demo <span aria-hidden="true">↗</span><span class="sr-only">: DeepBell</span></a>
@@ -213,7 +216,7 @@
               <span class="sr-only">(case study)</span>
             </a>
             <p class="p-more">
-              <span class="p-proof"><a href="https://github.com/vishnuatgit/SupplyTrace/actions/workflows/ci.yml" target="_blank" rel="noopener">317 tests · CI passing</a> · <a href="https://pypi.org/project/supplytrace/" target="_blank" rel="noopener">on PyPI</a></span>
+              <span class="p-proof"><a href="https://github.com/vishnuatgit/SupplyTrace/actions/workflows/ci.yml" target="_blank" rel="noopener">324 tests · CI passing</a> · <a href="https://pypi.org/project/supplytrace/" target="_blank" rel="noopener">on PyPI</a></span>
               <span class="p-stat"><a href="projects/supplytrace.html#proof">Benchmark: 28.9 invoices a second</a></span>
               <a class="p-ext" href="https://github.com/vishnuatgit/SupplyTrace" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span><span class="sr-only">: SupplyTrace on GitHub</span></a>
               <a class="p-ext" data-demo="supplytrace" hidden>Live demo <span aria-hidden="true">↗</span><span class="sr-only">: SupplyTrace</span></a>
@@ -231,7 +234,7 @@
             <a class="p-link" href="projects/offerseal.html">
               <span class="p-index">04</span>
               <span class="p-title">OfferSeal</span>
-              <span class="p-desc"><strong>Proof that a job offer is real, for both sides of hiring.</strong> Companies seal offer letters with a signed QR code, one at a time or in bulk from a CSV, and screen CVs blind; students and freshers verify letters, and unsigned offers get 21 warning-sign checks that quote their evidence.</span>
+              <span class="p-desc"><strong>Proof that a job offer is real, for both sides of hiring.</strong> Companies seal offer letters with a signed QR code, one at a time or in bulk from a CSV, and screen CVs blind; students and freshers verify letters, and unsigned offers get 21 checks that quote their evidence.</span>
               <span class="p-tags">FastAPI · Ed25519 · Tesseract OCR</span>
               <span class="p-year">2026</span>
               <span class="p-arrow" aria-hidden="true">↗</span>

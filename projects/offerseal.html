@@ -2,13 +2,16 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <!-- What this page may load: its own files, three.js (one exact version) and the demos' health checks.
+       The sha256 is the inline theme script's: after editing that script, run python tools/update_csp.py. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/Ygk0WHO2OJlXU7WR+gjjUJ+lXea+ZtvTVFRAax2J+E=' https://cdn.jsdelivr.net/npm/three@0.185.1/build/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://archlens-xhxr.onrender.com https://deepbell.onrender.com https://supplytrace-fkpq.onrender.com https://offerseal.onrender.com; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <title>OfferSeal case study — Chandana Vishnu Jayanth</title>
-  <meta name="description" content="Companies seal offer letters with a QR code and students and freshers verify them; offers with no proof get 21 warning-sign checks that quote their evidence. A FastAPI web app, REST API, CLI and Python library, built for Indian students and freshers.">
+  <meta name="description" content="Companies seal offer letters with a QR code and students and freshers verify them; offers with no proof get 21 checks that quote their evidence. A FastAPI web app, REST API, CLI and Python library, built for Indian students and freshers.">
   <link rel="canonical" href="https://vishnuatgit.github.io/projects/offerseal.html">
   <meta property="og:title" content="OfferSeal case study — Chandana Vishnu Jayanth">
-  <meta property="og:description" content="Companies seal offer letters with a QR code and students and freshers verify them; offers with no proof get 21 warning-sign checks that quote their evidence. A FastAPI web app, REST API, CLI and Python library, built for Indian students and freshers.">
+  <meta property="og:description" content="Companies seal offer letters with a QR code and students and freshers verify them; offers with no proof get 21 checks that quote their evidence. A FastAPI web app, REST API, CLI and Python library, built for Indian students and freshers.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://vishnuatgit.github.io/projects/offerseal.html">
   <meta property="og:image" content="https://vishnuatgit.github.io/images/og.png">
@@ -17,9 +20,9 @@
   <meta property="og:image:alt" content="Chandana Vishnu Jayanth: backend systems, data pipelines and applied ML, with screenshots of ArchLens, DeepBell, SupplyTrace and OfferSeal">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="OfferSeal case study — Chandana Vishnu Jayanth">
-  <meta name="twitter:description" content="Companies seal offer letters with a QR code and students and freshers verify them; offers with no proof get 21 warning-sign checks that quote their evidence. A FastAPI web app, REST API, CLI and Python library, built for Indian students and freshers.">
+  <meta name="twitter:description" content="Companies seal offer letters with a QR code and students and freshers verify them; offers with no proof get 21 checks that quote their evidence. A FastAPI web app, REST API, CLI and Python library, built for Indian students and freshers.">
   <meta name="twitter:image" content="https://vishnuatgit.github.io/images/og.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"OfferSeal","description":"Companies seal offer letters with a QR code and students and freshers verify them; offers with no proof get 21 warning-sign checks that quote their evidence. A FastAPI web app, REST API, CLI and Python library, built for Indian students and freshers.","url":"https://vishnuatgit.github.io/projects/offerseal.html","codeRepository":"https://github.com/vishnuatgit/OfferSeal","programmingLanguage":"Python","author":{"@type":"Person","name":"Chandana Vishnu Jayanth","url":"https://vishnuatgit.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"OfferSeal","description":"Companies seal offer letters with a QR code and students and freshers verify them; offers with no proof get 21 checks that quote their evidence. A FastAPI web app, REST API, CLI and Python library, built for Indian students and freshers.","url":"https://vishnuatgit.github.io/projects/offerseal.html","codeRepository":"https://github.com/vishnuatgit/OfferSeal","programmingLanguage":"Python","author":{"@type":"Person","name":"Chandana Vishnu Jayanth","url":"https://vishnuatgit.github.io/"}}</script>
   <meta name="theme-color" content="#f4f3ef" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0e0e0d" media="(prefers-color-scheme: dark)">
 
@@ -79,7 +82,7 @@
       <p class="crumbs label"><a href="../#work"><span aria-hidden="true">←</span> All work</a><span>Case study 04 / 04</span></p>
       <p class="print-only print-meta">Case study by Chandana Vishnu Jayanth · vishnuatgit.github.io · jayanthvishnu9@gmail.com<br>Live demo: offerseal.onrender.com · Code: github.com/vishnuatgit/OfferSeal</p>
       <h1 class="case-title">OfferSeal</h1>
-      <p class="case-summary"><strong>Proof that a job or internship offer is real, not another guess.</strong> Companies publish their signing keys in one small file and seal each offer letter with a QR code; students and freshers scan it to see who signed the letter and whether it was changed. Offers with no proof get 21 warning-sign checks, each quoting the words that triggered it.</p>
+      <p class="case-summary"><strong>Proof that a job or internship offer is real, not another guess.</strong> Companies publish their signing keys in one small file and seal each offer letter with a QR code; students and freshers scan it to see who signed the letter and whether it was changed. Every offer, sealed or not, gets 21 checks, and each warning quotes the words that triggered it.</p>
 
       <dl class="case-facts">
         <div><dt class="label">Year</dt><dd>2026</dd></div>
@@ -136,7 +139,7 @@
         <figure class="diagram-wrap reveal">
           <!-- Pipeline diagram, drawn from the README's "How it works" (a wide and a tall version; colours from projects.css) -->
           <svg class="diagram diagram-wide" viewBox="0 0 1198 168" role="img" aria-labelledby="offerseal-dw-t offerseal-dw-d">
-          <title id="offerseal-dw-t">OfferSeal: how an offer is sealed and checked</title><desc id="offerseal-dw-d">A company publishes its signing keys and official hiring channels in hiring.json on its own website and seals each offer letter with an Ed25519 signature carried in a QR code; a student scans it or uploads the offer. OfferSeal reads the QR code, PDF, photo, Word file or email, verifies the signature against the company's file, runs 21 warning-sign checks that quote their evidence, and shows a report with what to do next. The offer is read in memory and never stored; only counts are kept.</desc>
+          <title id="offerseal-dw-t">OfferSeal: how an offer is sealed and checked</title><desc id="offerseal-dw-d">A company publishes its signing keys and official hiring channels in hiring.json on its own website and seals each offer letter with an Ed25519 signature carried in a QR code; a student scans it or uploads the offer. OfferSeal reads the QR code, PDF, photo, Word file or email, verifies the signature against the company's file, runs 21 checks that quote their evidence, and shows a report with what to do next. The offer is read in memory and never stored; only counts are kept.</desc>
           <defs><marker id="offerseal-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="dg-head" d="M0 0L10 5L0 10z"/></marker></defs>
           <rect class="dg-box dg-io" x="2" y="2" width="150" height="100" rx="12"/>
           <text class="dg-title" x="18" y="34">Company</text>
@@ -185,7 +188,7 @@
           <text class="dg-side-t" x="686.0" y="154" text-anchor="middle">the offer is read in memory: never stored, never logged</text>
           </svg>
           <svg class="diagram diagram-tall" viewBox="0 0 340 730" role="img" aria-labelledby="offerseal-dt-t offerseal-dt-d">
-          <title id="offerseal-dt-t">OfferSeal: how an offer is sealed and checked</title><desc id="offerseal-dt-d">A company publishes its signing keys and official hiring channels in hiring.json on its own website and seals each offer letter with an Ed25519 signature carried in a QR code; a student scans it or uploads the offer. OfferSeal reads the QR code, PDF, photo, Word file or email, verifies the signature against the company's file, runs 21 warning-sign checks that quote their evidence, and shows a report with what to do next. The offer is read in memory and never stored; only counts are kept.</desc>
+          <title id="offerseal-dt-t">OfferSeal: how an offer is sealed and checked</title><desc id="offerseal-dt-d">A company publishes its signing keys and official hiring channels in hiring.json on its own website and seals each offer letter with an Ed25519 signature carried in a QR code; a student scans it or uploads the offer. OfferSeal reads the QR code, PDF, photo, Word file or email, verifies the signature against the company's file, runs 21 checks that quote their evidence, and shows a report with what to do next. The offer is read in memory and never stored; only counts are kept.</desc>
           <defs><marker id="offerseal-ahv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="dg-head" d="M0 0L10 5L0 10z"/></marker></defs>
           <rect class="dg-box dg-io" x="2" y="2" width="296" height="78" rx="12"/>
           <text class="dg-title" x="18" y="34">Company</text>
@@ -232,7 +235,7 @@
           <li><p><strong>Seal.</strong> The offer's details are signed with Ed25519 as a compact JWS, in the browser (the private key never leaves it) or with the CLI, one letter at a time or up to 200 from an HR system's CSV export. The QR code holds a link with the code after <code>#</code>, so it never reaches a server log.</p></li>
           <li><p><strong>Read.</strong> A student scans the QR code or brings the offer as pasted text, a PDF, a Word file, a screenshot or phone photo (Tesseract OCR), an <code>.eml</code> email, or a photo of the QR code (zxing-cpp).</p></li>
           <li><p><strong>Verify.</strong> OfferSeal fetches the company's file over HTTPS, connecting only to public addresses, and checks the signature, whether the key is active, retired or revoked, the offer's dates, and whether the letter matches what was signed.</p></li>
-          <li><p><strong>Check.</strong> 21 warning-sign checks run whether or not the letter is signed: fees and deposits, payment details, OTP requests, free-mail senders, big-employer names on other domains, pressure, chat-only hiring and risky links. Each finding quotes the words that triggered it, and “could not verify” is a normal result.</p></li>
+          <li><p><strong>Check.</strong> 21 checks run whether or not the letter is signed: fees and deposits, payment details, OTP requests, free-mail senders, big-employer names on other domains, pressure, chat-only hiring and risky links. Each finding quotes the words that triggered it, and “could not verify” is a normal result.</p></li>
           <li><p><strong>Report.</strong> A proof line and a warning line, every check with its evidence, the official website of the company the offer names when it can be found, and what to do next, from confirming with the company to a cybercrime complaint draft.</p></li>
         </ol>
       </div>
@@ -295,7 +298,7 @@
         <ol class="steps reveal">
           <li><p><strong>Plan.</strong> A written scope, business requirements and a data plan. A market check found free warning-sign checkers already exist, so the second draft of the scope put proof first.</p></li>
           <li><p><strong>Design.</strong> Specs for <code>hiring.json</code> (draft 0.1, with a JSON Schema) and for a college’s recruiter list, and one engine behind the web pages, the API, the CLI, the Python library and the Telegram bot.</p></li>
-          <li><p><strong>Build.</strong> Short-lived branches and 43 pull requests into <code>main</code>, pinned dependencies, Ruff and mypy.</p></li>
+          <li><p><strong>Build.</strong> Short-lived branches and 44 pull requests into <code>main</code>, pinned dependencies, Ruff and mypy.</p></li>
           <li><p><strong>Test.</strong> 1,157 tests at 96% coverage, the accuracy gate, an end-to-end smoke test, a browser test and a meaning-match gate on every pull request.</p></li>
           <li><p><strong>Deploy.</strong> A Docker image on Render’s free plan, from a Blueprint. <code>main</code> only takes pull requests whose checks pass, CI calls Render’s deploy hook once every check on <code>main</code> passes, and only <code>main</code> can use the production environment.</p></li>
           <li><p><strong>Maintain.</strong> Dependabot, CodeQL and OpenSSF Scorecard on every change, a changelog, and a security policy with private reporting.</p></li>

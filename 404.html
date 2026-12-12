@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <!-- What this page may load: its own files, three.js (one exact version) and the demos' health checks.
+       The sha256 is the inline theme script's: after editing that script, run python tools/update_csp.py. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-jDgG7yUs7BEoIk8UP9rDawEAbduf1RA4W7GqP3rHGf8=' https://cdn.jsdelivr.net/npm/three@0.185.1/build/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://archlens-xhxr.onrender.com https://deepbell.onrender.com https://supplytrace-fkpq.onrender.com https://offerseal.onrender.com; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- GitHub Pages serves this page for any address that does not exist, at any depth,
