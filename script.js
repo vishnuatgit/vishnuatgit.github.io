@@ -15,9 +15,12 @@ const LIVE_DEMOS = {
   offerseal: 'https://offerseal.onrender.com',
 };
 
-// Where the wake-up ping goes when it isn't the demo's home page. OfferSeal lets other sites read
-// only /health (every other page is same-origin), so its ping goes there.
+// Where the wake-up ping goes: each demo lets other sites load only its health check, so a ping to
+// any other page would fail. A new demo also goes in connect-src in each page's CSP (tools/update_csp.py).
 const DEMO_PINGS = {
+  archlens: 'https://archlens-xhxr.onrender.com/health',
+  deepbell: 'https://deepbell.onrender.com/healthz',
+  supplytrace: 'https://supplytrace-fkpq.onrender.com/healthz',
   offerseal: 'https://offerseal.onrender.com/health',
 };
 
